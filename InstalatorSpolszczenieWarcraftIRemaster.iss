@@ -1,12 +1,12 @@
 [Setup]
 AppName=Warcraft I: Remastered - Spolszczenie
-AppVersion=1.0
+AppVersion=1.1
 AppPublisher=Piopal
 DefaultDirName={code:FindGameDir}
 DisableDirPage=no
 DisableProgramGroupPage=yes
-OutputDir=userdocs:Inno Setup Examples Output
-OutputBaseFilename=Warcraft_I_Remastered_Spolszczenie_v1.0
+OutputDir=wynik
+OutputBaseFilename=Warcraft_I_Remastered_Spolszczenie_v1.1
 Compression=lzma2
 SolidCompression=yes
 DirExistsWarning=no
@@ -19,7 +19,7 @@ Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
 ConfirmUninstall=Czy na pewno chcesz usunąć program %1?%n%nPo deinstalacji powróci zastąpiona oryginalna angielska wersja językowa gry.
 
 [Files]
-Source: "C:\Users\elkro\Desktop\Spolszczenie Warcraft I Remastered\data\*"; DestDir: "{app}\data"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "pliki\data\*"; DestDir: "{app}\data"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{app}\Usunięcie spolszczenia"; Filename: "{uninstallexe}"
@@ -30,7 +30,21 @@ var
 
 function CheckGameExe(Dir: String): Boolean;
 begin
-  Result := FileExists(AddBackslash(Dir) + 'Warcraft.exe');
+  Result := (Dir <> '') and FileExists(AddBackslash(Dir) + 'Warcraft.exe');
+end;
+
+{ Zwraca folder z plikiem Warcraft.exe: podany folder albo jego podfolder x86
+  (od wersji gry 1.0.0.2762 plik Warcraft.exe i folder data leza w podfolderze x86). }
+function ResolveGameDir(Dir: String): String;
+begin
+  Result := '';
+  if Dir = '' then
+    Exit;
+  Dir := RemoveBackslashUnlessRoot(Dir);
+  if CheckGameExe(AddBackslash(Dir) + 'x86') then
+    Result := AddBackslash(Dir) + 'x86'
+  else if CheckGameExe(Dir) then
+    Result := Dir;
 end;
 
 function ScanDrivesForGame(): String;
@@ -56,8 +70,8 @@ begin
     begin
       for I := 0 to GetArrayLength(SubFolders) - 1 do
       begin
-        Candidate := RootPath + SubFolders[I];
-        if CheckGameExe(Candidate) then
+        Candidate := ResolveGameDir(RootPath + SubFolders[I]);
+        if Candidate <> '' then
         begin
           Result := Candidate;
           Exit;
@@ -71,16 +85,15 @@ function FindGameDir(Param: String): String;
 var
   InstallPath: String;
 begin
-  if RegQueryStringValue(HKLM64, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Warcraft I Remastered', 'InstallLocation', InstallPath) and CheckGameExe(InstallPath) then
-    Result := InstallPath
-  else if RegQueryStringValue(HKLM32, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Warcraft I Remastered', 'InstallLocation', InstallPath) and CheckGameExe(InstallPath) then
-    Result := InstallPath
-  else
-  begin
+  Result := '';
+  if RegQueryStringValue(HKLM64, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Warcraft I Remastered', 'InstallLocation', InstallPath) then
+    Result := ResolveGameDir(InstallPath);
+  if (Result = '') and RegQueryStringValue(HKLM32, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Warcraft I Remastered', 'InstallLocation', InstallPath) then
+    Result := ResolveGameDir(InstallPath);
+  if Result = '' then
     Result := ScanDrivesForGame();
-    if Result = '' then
-      Result := ExpandConstant('{commonpf32}\Warcraft I Remastered');
-  end;
+  if Result = '' then
+    Result := ExpandConstant('{commonpf32}\Warcraft I Remastered\x86');
 end;
 
 procedure ScanButtonClick(Sender: TObject);
@@ -97,7 +110,7 @@ begin
       MsgBox('Znaleziono folder z grą:' + #13#10 + FoundPath, mbInformation, MB_OK);
     end
     else
-      MsgBox('Nie znaleziono pliku Warcraft.exe w standardowych folderach. Wskaż katalog ręcznie przyciskiem Przeglądaj.', mbError, MB_OK);
+      MsgBox('Nie znaleziono gry Warcraft I: Remastered w standardowych folderach. Wskaż katalog gry ręcznie przyciskiem Przeglądaj.', mbError, MB_OK);
   finally
     ScanButton.Caption := 'Skanuj dyski';
     ScanButton.Enabled := True;
@@ -123,13 +136,14 @@ begin
   Result := True;
   if CurPageID = wpSelectDir then
   begin
-    SelectedDir := WizardForm.DirEdit.Text;
-    if not CheckGameExe(SelectedDir) then
+    SelectedDir := ResolveGameDir(WizardForm.DirEdit.Text);
+    if SelectedDir = '' then
     begin
-      MsgBox('W wybranym folderze nie znaleziono pliku Warcraft.exe.' + #13#10 + 'Wskaż główny katalog gry Warcraft I: Remastered.', mbError, MB_OK);
+      MsgBox('W wybranym folderze (ani w jego podfolderze x86) nie znaleziono pliku Warcraft.exe.' + #13#10 + 'Wskaż główny katalog gry Warcraft I: Remastered.', mbError, MB_OK);
       Result := False;
       Exit;
     end;
+    WizardForm.DirEdit.Text := SelectedDir;
 
     if FileExists(AddBackslash(SelectedDir) + 'data\strings\enUS.json.bak') then
     begin

@@ -7,16 +7,20 @@
 Source script for the automated installer of the Polish localization (`Spolszczenie PL`) for **Warcraft I: Remastered**.
 
 ## What the installer does
-1. Automatically detects the **Warcraft I: Remastered** installation folder via Windows Registry or drive scanning (`Warcraft.exe`).
+1. Automatically detects the **Warcraft I: Remastered** installation folder via Windows Registry or drive scanning (`Warcraft.exe`). Since game version **1.0.0.2762** `Warcraft.exe` and the `data` folder are in the `x86` subfolder; the installer finds it there, and if the main game folder is selected manually it switches to `x86` automatically.
 2. Creates `.bak` backup copies of the 3 original English files (`BLQ55.ttf`, `NotoSans-Regular.ttf`, `enUS.json`).
 3. Copies the modified Polish font and localization files into the `data` directory.
 4. Creates an uninstaller shortcut (`Usunięcie spolszczenia` / *Remove Polish Translation*) in the main game folder that restores the original `.bak` files upon removal.
 
 ## How to build the executable
-1. Download and install [Inno Setup 6](https://jrsoftware.org) (or newer, e.g. Inno Setup 7).
-2. Open the `InstalatorSpolszczenieWarcraftIRemaster.iss` script file from this repository in **Inno Setup Compiler**.
-3. Update the `Source:` path under `[Files]` to point to the `data` folder from the manual mod release.
-4. Press `F9` (**Build -> Compile**) to generate `Warcraft_I_Remastered_Spolszczenie_v1.0.exe`.
+1. Download and install [Inno Setup 7.1.1](https://jrsoftware.org) (or newer).
+2. Next to `InstalatorSpolszczenieWarcraftIRemaster.iss` create a folder named `pliki` and extract the **manual package** of the mod into it, so that it contains `pliki\data\fonts\...` and `pliki\data\strings\...` (the `.txt` readme files are not needed).
+3. Open `InstalatorSpolszczenieWarcraftIRemaster.iss` in **Inno Setup Compiler**.
+4. Press `F9` (**Build -> Compile**) to generate `Warcraft_I_Remastered_Spolszczenie_v1.1.exe` in the `wynik` folder.
+
+## Changelog
+- **v1.1** - updated for game version 1.0.0.2762: game detection in the new `x86` subfolder, 2 new texts translated.
+- **v1.0** - initial release.
 
 ---
 
@@ -27,13 +31,17 @@ Source script for the automated installer of the Polish localization (`Spolszcze
 Skrypt źródłowy automatycznego instalatora polskiej wersji językowej (`Spolszczenie PL`) do gry **Warcraft I: Remastered**.
 
 ## Co robi instalator
-1. Automatycznie wykrywa folder instalacyjny **Warcraft I: Remastered** w rejestrze systemu Windows lub poprzez skanowanie dysków w poszukiwaniu pliku `Warcraft.exe`.
+1. Automatycznie wykrywa folder instalacyjny **Warcraft I: Remastered** w rejestrze systemu Windows lub poprzez skanowanie dysków w poszukiwaniu pliku `Warcraft.exe`. Od wersji gry **1.0.0.2762** plik `Warcraft.exe` i folder `data` znajdują się w podfolderze `x86`; instalator znajduje je tam, a po ręcznym wskazaniu głównego folderu gry sam przechodzi do `x86`.
 2. Tworzy kopie zapasowe `.bak` 3 oryginalnych plików angielskich (`BLQ55.ttf`, `NotoSans-Regular.ttf`, `enUS.json`).
 3. Kopiuje zmodyfikowane polskie czcionki oraz plik lokalizacyjny do folderu `data`.
 4. Tworzy w głównym katalogu gry skrót deinstalatora (`Usunięcie spolszczenia`), który po uruchomieniu przywraca oryginalne pliki z kopii `.bak`.
 
 ## Jak skompilować plik wykonywalny (.exe)
-1. Pobierz i zainstaluj program [Inno Setup 6](https://jrsoftware.org) (lub nowszy, np. Inno Setup 7).
-2. Otwórz plik `InstalatorSpolszczenieWarcraftIRemaster.iss` z tego repozytorium w programie **Inno Setup Compiler**.
-3. Zaktualizuj ścieżkę `Source:` w sekcji `[Files]`, wskazując na folder `data` z manualnej paczki spolszczenia.
-4. Naciśnij klawisz `F9` (**Build -> Compile**), aby wygenerować gotowy plik `Warcraft_I_Remastered_Spolszczenie_v1.0.exe`.
+1. Pobierz i zainstaluj program [Inno Setup 7.1.1](https://jrsoftware.org) (lub nowszy).
+2. Obok pliku `InstalatorSpolszczenieWarcraftIRemaster.iss` utwórz folder `pliki` i wypakuj do niego **paczkę manualną** spolszczenia, tak aby zawierał `pliki\data\fonts\...` oraz `pliki\data\strings\...` (pliki `.txt` z opisem nie są potrzebne).
+3. Otwórz plik `InstalatorSpolszczenieWarcraftIRemaster.iss` w programie **Inno Setup Compiler**.
+4. Naciśnij klawisz `F9` (**Build -> Compile**), aby wygenerować plik `Warcraft_I_Remastered_Spolszczenie_v1.1.exe` w folderze `wynik`.
+
+## Historia zmian
+- **v1.1** - dostosowanie do wersji gry 1.0.0.2762: wykrywanie gry w nowym podfolderze `x86`, przetłumaczone 2 nowe teksty.
+- **v1.0** - pierwsze wydanie.
