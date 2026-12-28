@@ -17,9 +17,10 @@ Source script for the automated installer of the Polish localization (`Spolszcze
 1. Download and install [Inno Setup 7.1.1](https://jrsoftware.org) (or newer).
 2. Next to `InstalatorSpolszczenieWarcraftIRemaster.iss` create a folder named `pliki` and extract the **manual package** of the mod into it, so that it contains `pliki\data\fonts\...` and `pliki\data\strings\...` (the `.txt` readme files are not needed).
 3. Open `InstalatorSpolszczenieWarcraftIRemaster.iss` in **Inno Setup Compiler**.
-4. Press `F9` (**Build -> Compile**) to generate `Warcraft_I_Remastered_Spolszczenie_v1.1.exe` in the `wynik` folder.
+4. Press `F9` (**Build -> Compile**) to generate `Warcraft_I_Remastered_Spolszczenie_v1.2.exe` in the `wynik` folder.
 
 ## Changelog
+- **v1.2** - fixed the truncated "units destroyed" heading on the mission summary screen.
 - **v1.1** - updated for game version 1.0.0.2762: game detection in the new `x86` subfolder, 2 new texts translated, option to create or fix the Battle.net desktop shortcut.
 - **v1.0** - initial release.
 
@@ -42,8 +43,9 @@ Skrypt źródłowy automatycznego instalatora polskiej wersji językowej (`Spols
 1. Pobierz i zainstaluj program [Inno Setup 7.1.1](https://jrsoftware.org) (lub nowszy).
 2. Obok pliku `InstalatorSpolszczenieWarcraftIRemaster.iss` utwórz folder `pliki` i wypakuj do niego **paczkę manualną** spolszczenia, tak aby zawierał `pliki\data\fonts\...` oraz `pliki\data\strings\...` (pliki `.txt` z opisem nie są potrzebne).
 3. Otwórz plik `InstalatorSpolszczenieWarcraftIRemaster.iss` w programie **Inno Setup Compiler**.
-4. Naciśnij klawisz `F9` (**Build -> Compile**), aby wygenerować plik `Warcraft_I_Remastered_Spolszczenie_v1.1.exe` w folderze `wynik`.
+4. Naciśnij klawisz `F9` (**Build -> Compile**), aby wygenerować plik `Warcraft_I_Remastered_Spolszczenie_v1.2.exe` w folderze `wynik`.
 
 ## Historia zmian
+- **v1.2** - poprawiony ucięty nagłówek „Zniszczone jednostki” na ekranie podsumowania misji.
 - **v1.1** - dostosowanie do wersji gry 1.0.0.2762: wykrywanie gry w nowym podfolderze `x86`, przetłumaczone 2 nowe teksty, opcja utworzenia lub naprawy skrótu Battle.net na pulpicie.
 - **v1.0** - pierwsze wydanie.

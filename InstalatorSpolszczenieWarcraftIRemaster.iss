@@ -1,12 +1,12 @@
 [Setup]
 AppName=Warcraft I: Remastered - Spolszczenie
-AppVersion=1.1
+AppVersion=1.2
 AppPublisher=Piopal
 DefaultDirName={code:FindGameDir}
 DisableDirPage=no
 DisableProgramGroupPage=yes
 OutputDir=wynik
-OutputBaseFilename=Warcraft_I_Remastered_Spolszczenie_v1.1
+OutputBaseFilename=Warcraft_I_Remastered_Spolszczenie_v1.2
 Compression=lzma2
 SolidCompression=yes
 DirExistsWarning=no
